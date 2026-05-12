@@ -1,65 +1,70 @@
-import Image from "next/image";
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Lock, Globe, Zap } from 'lucide-react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+
+      <section className="mx-auto max-w-5xl px-8 py-24 text-center">
+        <Badge variant="outline" className="mb-6">Seoulana × Frontier Hackathon</Badge>
+        <h1 className="text-6xl font-bold tracking-tight mb-6">
+          Tokenized K-pop photocards,<br />
+          <span className="bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
+            with global liquidity.
+          </span>
+        </h1>
+        <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
+          Collector Crypt cracked Pokémon on Solana — doing $124M/month.
+          We&apos;re bringing the same primitive to K-pop&apos;s $5B+ photocard market.
+        </p>
+        <div className="flex justify-center gap-4">
+          <Link href="/marketplace">
+  <Button size="lg" variant="outline">Browse Marketplace</Button>
+</Link>
+          <Link href="/register">
+    <Button size="lg" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700">
+      Register a Photocard
+    </Button>
+  </Link>
+  <Link href="/collection">
+    <Button size="lg" variant="outline">My Collection</Button>
+  </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      </section>
+
+      <section className="mx-auto max-w-5xl px-8 pb-24 grid grid-cols-3 gap-6">
+        <Card className="bg-zinc-900 border-zinc-800">
+          <CardHeader>
+            <Lock className="h-8 w-8 mb-2 text-pink-400" />
+            <CardTitle>Authenticated</CardTitle>
+          </CardHeader>
+          <CardContent className="text-zinc-400">
+            Every poca is registered on-chain with serial, group, and edition metadata.
+          </CardContent>
+        </Card>
+        <Card className="bg-zinc-900 border-zinc-800">
+          <CardHeader>
+            <Globe className="h-8 w-8 mb-2 text-purple-400" />
+            <CardTitle>Global</CardTitle>
+          </CardHeader>
+          <CardContent className="text-zinc-400">
+            Korean limited-edition pocas, accessible to fans in LA, Tokyo, São Paulo.
+          </CardContent>
+        </Card>
+        <Card className="bg-zinc-900 border-zinc-800">
+          <CardHeader>
+            <Zap className="h-8 w-8 mb-2 text-yellow-400" />
+            <CardTitle>Solana-Native</CardTitle>
+          </CardHeader>
+          <CardContent className="text-zinc-400">
+            Sub-cent mint cost, instant transfer. Photocards trade like memes, settle like equities.
+          </CardContent>
+        </Card>
+      </section>
+    </main>
+  )
 }

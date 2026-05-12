@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PocaVault
 
-## Getting Started
+> Tokenized K-pop photocards on Solana, with global liquidity and on-chain authenticity.
 
-First, run the development server:
+**Submitted to Seoulana × Frontier Hackathon (May 2026)**
+
+Collector Crypt validated the tokenized collectibles primitive on Solana with $124M monthly Pokémon RWA volume. PocaVault extends the same primitive to K-pop photocards — a structurally isomorphic but globally unserved $5B+ market.
+
+## Demo
+
+- **Live**: [deployment URL — 비디오 끝나면 vercel deploy하고 채워라]
+- **Video**: [Loom URL]
+- **Submission**: Solana Frontier Hackathon, Korea track
+
+## What It Does
+
+1. **Register** — Owner uploads photo + metadata (group, member, album, serial) and mints a Metaplex Core NFT on Solana Devnet. All metadata stored on-chain via Attributes plugin.
+2. **Collection** — Display owned photocards fetched directly from Solana via `fetchAssetsByOwner`. Each card links to Solana Explorer.
+3. **Marketplace** — List photocards with USDC price. Other fans browse globally and buy.
+
+## Why Solana
+
+- **Sub-cent mint cost** — Photocards range $5–$5,000. Ethereum gas would exceed floor prices. Solana mint ≈ $0.001.
+- **Global liquidity** — Korean limited drops accessible to fans in LA, Tokyo, São Paulo without shipping or customs.
+- **Validated RWA category** — Solana Foundation actively pushing collectibles RWA narrative. We extend a proven model into an empty vertical.
+
+## Architecture
+
+| Layer | Implementation |
+|---|---|
+| NFT Standard | Metaplex Core |
+| Network | Solana Devnet → Mainnet Q3 2026 |
+| Metadata | On-chain via Attributes plugin |
+| Frontend | Next.js 16 + Tailwind + shadcn/ui |
+| Wallet | wallet-adapter (Phantom, Solflare) |
+| Indexing | Direct RPC `fetchAssetsByOwner` |
+| Image hosting (Phase 1) | Browser localStorage |
+| Image hosting (Phase 2) | IPFS via Pinata |
+| Settlement (Phase 2) | USDC via Solana Pay + escrow PDA |
+
+## Vault Roadmap
+
+- **Phase 1 (now)**: Self-attested vault. Owner attests photocard, mints NFT. Reputation-based — Collector Crypt's earliest model.
+- **Phase 2 (Q3 2026)**: Distributed custodian network. Verified K-pop goods shops in Hongdae, Gangnam, Myeongdong onboarded as DePIN-style vault nodes.
+- **Phase 3 (2027)**: Institutional vault via CJ Logistics / Hanjin partnership. Insurance underwriting.
+
+## Run Locally
 
 ```bash
+git clone <repo>
+cd pocavault
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000`. Connect Phantom (Devnet mode) and get SOL from https://faucet.solana.com.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built In 5 Hours
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Solo submission for Seoulana × Rocketpunch Frontier Side Track. Hour-by-hour:
+- H1: Next.js + wallet adapter + landing
+- H2: Mint flow (Metaplex Core)
+- H3: Collection + Marketplace
+- H4: About page + Vault narrative
+- H5: Demo video + submission
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
