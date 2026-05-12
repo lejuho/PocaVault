@@ -9,6 +9,7 @@ export function Nav() {
   const pathname = usePathname()
   const links = [
     { href: '/marketplace', label: 'Marketplace' },
+    { href: '/swap', label: 'Swap' },
     { href: '/collection', label: 'My Collection' },
     { href: '/register', label: 'Register' },
     { href: '/about', label: 'About' },
@@ -16,11 +17,15 @@ export function Nav() {
 
   return (
     <nav className="flex items-center justify-between px-8 py-6 border-b border-zinc-800 bg-zinc-950 sticky top-0 z-10">
-      <Link href="/" className="flex items-center gap-2">
-        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600" />
-        <span className="text-xl font-bold tracking-tight">PocaVault</span>
-        <Badge variant="secondary" className="ml-2">Devnet</Badge>
-      </Link>
+      <Link href="/" className="flex items-center gap-3 group">
+  <div className="h-7 w-7 rounded-md holo-text bg-conic from-pink-400 via-purple-400 to-cyan-300"
+    style={{
+      background: 'conic-gradient(from 180deg, #ff6ec7, #c084fc, #67e8f9, #bef264, #fcd34d, #ff6ec7)'
+    }}
+  />
+  <span className="font-display text-xl tracking-tight">PocaVault</span>
+  <Badge variant="outline" className="ml-1 font-mono text-[10px] tracking-widest">DEVNET</Badge>
+</Link>
       <div className="flex items-center gap-6">
         {links.map((l) => (
           <Link

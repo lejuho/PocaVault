@@ -1,69 +1,87 @@
-
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { WalletButton } from '@/components/wallet-button'
+import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Lock, Globe, Zap } from 'lucide-react'
-import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import Link from 'next/link'
+import { Lock, Globe, Zap } from 'lucide-react'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+    <main className="min-h-screen bg-atmos">
+      <section className="mx-auto max-w-6xl px-8 pt-24 pb-32">
+        <Badge variant="outline" className="mb-8 font-mono text-xs tracking-widest uppercase">
+          
+        </Badge>
 
-      <section className="mx-auto max-w-5xl px-8 py-24 text-center">
-        <Badge variant="outline" className="mb-6">Seoulana × Frontier Hackathon</Badge>
-        <h1 className="text-6xl font-bold tracking-tight mb-6">
-          Tokenized K-pop photocards,<br />
-          <span className="bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
-            with global liquidity.
-          </span>
+        <h1 className="font-display text-7xl md:text-8xl font-light leading-[0.95] tracking-tight mb-8 max-w-4xl">
+          The K-pop photocard market,
+          <br />
+          <span className="italic holo-text font-normal">finally onchain.</span>
         </h1>
-        <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
-          Collector Crypt cracked Pokémon on Solana — doing $124M/month.
-          We&apos;re bringing the same primitive to K-pop&apos;s $5B+ photocard market.
+
+        <p className="text-lg text-zinc-400 max-w-xl mb-12 leading-relaxed">
+          Collector Crypt cracked Pokémon on Solana — $124M monthly volume.
+          We extend the same primitive to K-pop&apos;s $5B+ photocard market.
+          Globally beloved, locally fragmented. Now traded fan-to-fan, settled in seconds.
         </p>
-        <div className="flex justify-center gap-4">
-          <Link href="/marketplace">
-  <Button size="lg" variant="outline">Browse Marketplace</Button>
-</Link>
+
+        <div className="flex flex-wrap gap-3">
           <Link href="/register">
-    <Button size="lg" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700">
-      Register a Photocard
-    </Button>
-  </Link>
-  <Link href="/collection">
-    <Button size="lg" variant="outline">My Collection</Button>
-  </Link>
+            <Button size="lg" className="bg-white text-zinc-950 hover:bg-zinc-200 font-medium px-8">
+              Tokenize a Photocard
+            </Button>
+          </Link>
+          <Link href="/marketplace">
+            <Button size="lg" variant="outline" className="px-8">
+              Browse Marketplace
+            </Button>
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-8 pb-24 grid grid-cols-3 gap-6">
-        <Card className="bg-zinc-900 border-zinc-800">
-          <CardHeader>
-            <Lock className="h-8 w-8 mb-2 text-pink-400" />
-            <CardTitle>Authenticated</CardTitle>
-          </CardHeader>
-          <CardContent className="text-zinc-400">
-            Every poca is registered on-chain with serial, group, and edition metadata.
-          </CardContent>
-        </Card>
-        <Card className="bg-zinc-900 border-zinc-800">
-          <CardHeader>
-            <Globe className="h-8 w-8 mb-2 text-purple-400" />
-            <CardTitle>Global</CardTitle>
-          </CardHeader>
-          <CardContent className="text-zinc-400">
-            Korean limited-edition pocas, accessible to fans in LA, Tokyo, São Paulo.
-          </CardContent>
-        </Card>
-        <Card className="bg-zinc-900 border-zinc-800">
-          <CardHeader>
-            <Zap className="h-8 w-8 mb-2 text-yellow-400" />
-            <CardTitle>Solana-Native</CardTitle>
-          </CardHeader>
-          <CardContent className="text-zinc-400">
-            Sub-cent mint cost, instant transfer. Photocards trade like memes, settle like equities.
-          </CardContent>
-        </Card>
+      <section className="mx-auto max-w-6xl px-8 pb-24 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-[#120a1c] p-8 rounded-2xl border border-white/10 holo-shimmer">
+          <Zap className="h-5 w-5 mb-4 text-pink-300" strokeWidth={1.5} />
+          <p className="font-display text-3xl mb-2">$0.001</p>
+          <p className="text-xs text-zinc-500 uppercase tracking-widest mb-3">Per mint</p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            Photocards range $5–$5,000. Ethereum gas eats the floor. Solana doesn&apos;t.
+          </p>
+        </div>
+        <div className="bg-[#120a1c] p-8 rounded-2xl border border-white/10 holo-shimmer">
+          <Globe className="h-5 w-5 mb-4 text-purple-300" strokeWidth={1.5} />
+          <p className="font-display text-3xl mb-2">100M+</p>
+          <p className="text-xs text-zinc-500 uppercase tracking-widest mb-3">Global fans</p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            Korean limited drops reach LA, Tokyo, São Paulo instantly. No shipping. No customs.
+          </p>
+        </div>
+        <div className="bg-[#120a1c] p-8 rounded-2xl border border-white/10 holo-shimmer">
+          <Lock className="h-5 w-5 mb-4 text-cyan-300" strokeWidth={1.5} />
+          <p className="font-display text-3xl mb-2">On-chain</p>
+          <p className="text-xs text-zinc-500 uppercase tracking-widest mb-3">Authenticity</p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            Provenance, ownership, royalty enforced by Metaplex Core. No Naver Cafe screenshots.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-8 pb-32 border-t border-white/10 pt-16">
+        <p className="text-xs text-zinc-500 uppercase tracking-widest mb-8">Market validation</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <p className="font-display text-2xl mb-2">Collector Crypt</p>
+            <p className="text-sm text-zinc-400">$124M monthly volume on Solana. Pokémon RWA. Validated the category.</p>
+          </div>
+          <div>
+            <p className="font-display text-2xl mb-2">K Wave Media</p>
+            <p className="text-sm text-zinc-400">Solana mainnet, Q3 2026. Primary issuance layer for K-culture RWA.</p>
+          </div>
+          <div>
+            <p className="font-display text-2xl mb-2">PocaVault</p>
+            <p className="text-sm text-zinc-400 italic">The fan-to-fan secondary market layer. Claimed.</p>
+          </div>
+        </div>
       </section>
     </main>
   )

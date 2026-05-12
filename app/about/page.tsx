@@ -8,13 +8,11 @@ export default function About() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100">
       <div className="mx-auto max-w-4xl px-8 py-16">
-        <Badge variant="outline" className="mb-4">Seoulana × Frontier Hackathon</Badge>
-        <h1 className="text-5xl font-bold mb-4">
-          The K-pop photocard market is{' '}
-          <span className="bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
-            broken.
-          </span>
-        </h1>
+        <Badge variant="outline" className="mb-4"></Badge>
+        <h1 className="font-display text-6xl font-light leading-[1.05] tracking-tight mb-4">
+  The K-pop photocard market is{' '}
+  <span className="italic holo-text">broken.</span>
+</h1>
         <p className="text-xl text-zinc-400 mb-12">
           Globally beloved. Locally fragmented. Authenticated by Instagram screenshots.
           PocaVault rebuilds the rails on Solana.

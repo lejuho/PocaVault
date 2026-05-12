@@ -13,35 +13,38 @@ export default function Register() {
   const wallet = useWallet()
   const router = useRouter()
   const [form, setForm] = useState({ group: '', member: '', album: '', serial: '' })
+  const [imageFile, setImageFile] = useState<File | null>(null)
   const [imageDataUrl, setImageDataUrl] = useState('')
   const [minting, setMinting] = useState(false)
   const [assetAddress, setAssetAddress] = useState('')
   const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
 
   function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => setImageDataUrl(reader.result as string)
-    reader.readAsDataURL(file)
-  }
+  const file = e.target.files?.[0]
+  if (!file) return
+  setImageFile(file)
+  const reader = new FileReader()
+  reader.onload = () => setImageDataUrl(reader.result as string)
+  reader.readAsDataURL(file)
+}
 
   async function handleMint() {
-    if (!wallet.connected) return setError('Connect wallet first')
-    if (!imageDataUrl || !form.group || !form.member || !form.album || !form.serial) {
-      return setError('Fill all fields and upload photo')
-    }
-    setMinting(true)
-    setError('')
-    try {
-      const address = await mintPoca(wallet, { ...form, imageDataUrl })
-      setAssetAddress(address)
-    } catch (e: any) {
-      setError(e.message || 'Mint failed')
-    } finally {
-      setMinting(false)
-    }
+  if (!wallet.connected) return setError('Connect wallet first')
+  if (!imageFile || !form.group || !form.member || !form.album || !form.serial) {
+    return setError('Fill all fields and upload photo')
   }
+  setMinting(true)
+  setError('')
+  try {
+    const result = await mintPoca(wallet, { ...form, imageFile })
+    setAssetAddress(result.address)
+  } catch (e: any) {
+    setError(e.message || 'Mint failed')
+  } finally {
+    setMinting(false)
+  }
+}
 
   if (assetAddress) {
     return (
