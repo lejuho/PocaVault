@@ -1,44 +1,39 @@
 'use client'
 
-const JWT = process.env.NEXT_PUBLIC_PINATA_JWT
 const GATEWAY = process.env.NEXT_PUBLIC_PINATA_GATEWAY || 'https://gateway.pinata.cloud'
 
 export async function uploadFileToPinata(file: File): Promise<string> {
   const formData = new FormData()
   formData.append('file', file)
 
-  const res = await fetch('https://api.pinata.cloud/pinning/pinFileToIPFS', {
+  const res = await fetch('/api/upload-file', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${JWT}` },
     body: formData,
   })
 
   if (!res.ok) {
     const err = await res.text()
-    throw new Error(`Pinata file upload failed: ${err}`)
+    throw new Error(`File upload failed: ${err}`)
   }
 
   const data = await res.json()
-  return `ipfs://${data.IpfsHash}`
+  return data.uri
 }
 
 export async function uploadJsonToPinata(json: object): Promise<string> {
-  const res = await fetch('https://api.pinata.cloud/pinning/pinJSONToIPFS', {
+  const res = await fetch('/api/upload-json', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${JWT}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ pinataContent: json }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(json),
   })
 
   if (!res.ok) {
     const err = await res.text()
-    throw new Error(`Pinata JSON upload failed: ${err}`)
+    throw new Error(`JSON upload failed: ${err}`)
   }
 
   const data = await res.json()
-  return `ipfs://${data.IpfsHash}`
+  return data.uri
 }
 
 export function ipfsToHttp(uri: string | null | undefined): string {
